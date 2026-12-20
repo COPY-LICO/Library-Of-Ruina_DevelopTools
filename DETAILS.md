@@ -77,8 +77,13 @@ GamesLoader 主持了整个工具的生命管理和统一化操作，是进行�
 
 `void SetImageLoadDict(Dictionary<string, Sprite> artworks)` 不希望使用该工具的自动加载, 但又想使用该工具来调用图片? 那么你可以自行加载一个Dictionary传入，工具内的Dictionary会转化为你传入的Dictionary  
 
-`void RegisterHarmony(string packageid)` 注册Harmony，填入的string即为Harmony在工具内的id，由于id会进行许多操作，这边建议直接填入mod的**packageid**  
+`void RegisterHarmony(string packageid)` 注册Harmony，填入的string即为Harmony在工具内的id，由于id会进行许多操作，这边**一定要**填入mod的**packageid**，否则可能出现功能异常  
 **该函数是一切高级函数的源头，必须先注册Harmony，其它函数才有Harmony使用**  
+
+
+`void SetBattleCardXmlLoadPath(DirectoryInfo dir)` 传入一个路径，工具会自动将该文件内的xml作为**战斗书页**解析后添加入游戏，全部xml，不用局限于一个文件和固定名称了! (支持子目录和任意名字) - 可以多次调用加载不同路径 - **需要Harmony**
+
+`void SetEquipPageXmlLoadPath(DirectoryInfo dir)` 传入一个路径，工具会自动将该文件内的xml作为**核心书页**解析后添加入游戏，全部xml，不用局限于一个文件和固定名称了! (支持子目录和任意名字) - 可以多次调用加载不同路径 - **需要Harmony**
 
 `void Log(string msg)` 打印一份日志  
 
@@ -90,7 +95,7 @@ GamesLoader 主持了整个工具的生命管理和统一化操作，是进行�
 
 `string _packageid`  dll绑定的mod的packageid，在注册Harmony时候传入的string会自动初始化为该值，若不进行注册可能需要手动填写  
 
-`readonly string orginal = ""`  原版标识符，原版内容的LorId均为("",id)，若觉得 "" 不够美观，可以替换为GamesLoader.orginal，带来更好的心情:)  
+`readonly string original = ""`  原版标识符，原版内容的LorId均为("",id)，若觉得 "" 不够美观，可以替换为GamesLoader.orginal，带来更好的心情:)  
 
 
 ## 使用样例
@@ -104,6 +109,8 @@ GamesLoader 主持了整个工具的生命管理和统一化操作，是进行�
             GamesLoader.DeleteLog(); // 我特别建议你在一开始就清空日志，避免后续日志丢失
             GamesLoader.RegisterHarmony("Study");
             GamesLoader.SetImageLoadPath(GamesLoader.GetDllPath() + "/ArtWork");
+            GamesLoader.SetEquipPageXmlLoadPath(new DirectoryInfo(GamesLoader.GetDllPath() + "/Page"));
+            GamesLoader.SetBattleCardXmlLoadPath(new DirectoryInfo(GamesLoader.GetDllPath() + "/Card"));
 
             GamesLoader.Log("Hello World For My Mod");
         }

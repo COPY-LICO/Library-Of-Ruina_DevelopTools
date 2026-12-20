@@ -23,11 +23,9 @@ namespace DevelopTools
         {
             if (_isInit)
                 return;
-            if (GamesLoader.harmony == null)
-            {
-                GamesLoader.Log("Error: Not Rejister An Availiable Harmony");
+
+            if (!GamesLoader.IsHarmonyExist())
                 return;
-            }
 
             GamesLoader.harmony.PatchAll(typeof(EnableOnlyPage_Patch));
             _isInit = true;
@@ -36,11 +34,8 @@ namespace DevelopTools
         // 是否启用高级功能
         public static void EnableAdvancedFunction()
         {
-            if (GamesLoader.harmony == null)
-            {
-                GamesLoader.Log("Error: Not Rejister An Availiable Harmony");
+            if (!GamesLoader.IsHarmonyExist())
                 return;
-            }
 
             GamesLoader.harmony.PatchAll(typeof(OnRoundEnd_Patch));
             GamesLoader.harmony.PatchAll(typeof(OnWaveStart_Patch));

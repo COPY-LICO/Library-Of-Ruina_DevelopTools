@@ -17,11 +17,12 @@ namespace DevelopTools
 
         public static void EnableRegisterOperation()
         {
-            if (_isRigster == true)
+            if (_isRegister == true)
             {
                 GamesLoader.Log("Can not Register Again");
                 return;
             }
+            _isRegister = true;
 
             foreach (Operator operation in _operateList)
             {
@@ -31,24 +32,10 @@ namespace DevelopTools
             
             _operateList.Clear();
             GamesLoader.Log("Info: Register Successfully");
-        }   
-
-        /*public static BookEquipEffect AdvancedRegisterTool(LorId lorid)
-        {
-            BookEquipEffect equipEffect;
-            if (lorid.packageId == GamesLoader.orginal)
-            {
-                equipEffect = Singleton<BookXmlList>.Instance.GetData(lorid.id).EquipEffect;
-            }
-            else
-            {
-                equipEffect = Singleton<BookXmlList>.Instance.GetData(lorid).EquipEffect;
-            }
-
-            return equipEffect;
-        }*/
+        }
 
         // 修改目标属性 - 局内
+        [Obsolete("此方法不受支持")]
         public static void SetModelValue(BattleUnitModel model, object value, OperationValue op)
         {
             GamesLoader.Log("Warning: SetModeValue - is NOT a complete function");
@@ -80,6 +67,12 @@ namespace DevelopTools
             Operator op = new Operator();
             _operateList.Add(op);
             return op;
+        }
+
+        // 准备下次注册 - 允许多次注册 - 但必须显式声明
+        public static void ReadyToRegister()
+        {
+            _isRegister = false;
         }
 
         public static Operator.CoreCardOperator CreateCoreCardOperator(Operator operation = null)
@@ -114,9 +107,6 @@ namespace DevelopTools
                 return;
             }
 
-            if (_isRigster == false)
-                _isRigster = true;
-
             // RegisterCoreCard
             foreach (Operator.CoreCardOperator op in operation._corecardOperator)
             {
@@ -129,7 +119,7 @@ namespace DevelopTools
                 BookEquipEffect equipEffect = null;
                     List<LorId> equipDeck = null;
                     // 初始化操作
-                    if (op._goalLorId.packageId == GamesLoader.orginal)
+                    if (op._goalLorId.packageId == GamesLoader.original)
                     {
                         equipEffect = Singleton<BookXmlList>.Instance.GetData(op._goalLorId.id).EquipEffect;
                         equipDeck = Singleton<DeckXmlList>.Instance.GetData(op._goalLorId.id).cardIdList;
@@ -146,7 +136,7 @@ namespace DevelopTools
                         equipEffect = Singleton<BookXmlList>.Instance.GetData(op._rigsterId, true).EquipEffect;
                         equipDeck = Singleton<DeckXmlList>.Instance.GetData(op._rigsterId).cardIdList;
 
-                        if (op._goalLorId.packageId == GamesLoader.orginal)
+                        if (op._goalLorId.packageId == GamesLoader.original)
                         {
                             Singleton<BookXmlList>.Instance.GetData(op._goalLorId.id).EquipEffect = equipEffect;
                             Singleton<DeckXmlList>.Instance.GetData(op._goalLorId.id).cardIdList = equipDeck;
@@ -303,9 +293,6 @@ namespace DevelopTools
             if (operation._cardoperator == null)
                 return;
 
-            if (_isRigster == false)
-                _isRigster = true;
-
             foreach (Operator.BattleCardOperator cardop in operation._cardoperator)
             {
                 if (cardop._goalLorId == null)
@@ -323,7 +310,7 @@ namespace DevelopTools
 
                 var dict = (Dictionary<LorId, DiceCardXmlInfo>)field.GetValue(ItemXmlDataList.instance);
 
-                if (cardop._goalLorId.packageId == GamesLoader.orginal)
+                if (cardop._goalLorId.packageId == GamesLoader.original)
                 {
                     card = ItemXmlDataList.instance.GetCardItem(cardop._goalLorId.id);
                     dicelist = ItemXmlDataList.instance.GetCardItem(cardop._goalLorId.id).DiceBehaviourList;
@@ -411,7 +398,7 @@ namespace DevelopTools
                     dicelist = ItemXmlDataList.instance.GetCardItem(cardop._rigsterId).DiceBehaviourList;
                 }
 
-                if (cardop._goalLorId.packageId == GamesLoader.orginal)
+                if (cardop._goalLorId.packageId == GamesLoader.original)
                 {
                     ItemXmlDataList.instance.GetCardItem(cardop._goalLorId.id).DiceBehaviourList = dicelist;
                 }
@@ -541,6 +528,6 @@ namespace DevelopTools
         }
 
         private static List<Operator> _operateList = new List<Operator>();
-        private static bool _isRigster = false;
+        private static bool _isRegister = false;
     }
 }
