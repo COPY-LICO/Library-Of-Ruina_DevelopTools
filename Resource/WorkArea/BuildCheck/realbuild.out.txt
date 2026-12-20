@@ -1,0 +1,4 @@
+Microsoft(R) Visual C# 编译器 版本 5.13.0-1.26580.3 (efce03834f5f09f0113627c85de5a2fab93c0950)
+版权所有(C) Microsoft Corporation。保留所有权利。
+
+warning CS2023: /noconfig 选项是在响应文件中指定的，因此被忽略

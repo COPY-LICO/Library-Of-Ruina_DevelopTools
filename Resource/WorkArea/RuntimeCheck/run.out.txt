@@ -1,0 +1,34 @@
+Singleton<BookXmlList>.Instance initially: not null
+[FIRST] packageId=RuntimeCheckPkg cardFiles=2 cards=10 equipFiles=2 equipPages=2 dupCards=10 dupEquip=0 invalid=0 failedFiles=0 errors=0
+STATE cards=10 books=2 cardBuckets=1 bookBuckets=1
+  card bucket RuntimeCheckPkg => 10
+  book bucket RuntimeCheckPkg => 2
+  book id=LorId(RuntimeCheckPkg:1) workshop=RuntimeCheckPkg skin=Lor passives=4
+  book id=LorId(RuntimeCheckPkg:99) workshop=RuntimeCheckPkg skin=Lor passives=4
+PASS first.FailedFiles == 0
+PASS first.Errors.Count == 0
+PASS first.CardFilesLoaded == 2
+PASS first.CardsLoaded > 0
+PASS duplicate cards == loaded cards
+PASS first.EquipPageFilesLoaded == 2
+PASS first.EquipPagesLoaded == 2 (1.1 + 1.0)
+PASS first.DuplicateEquipPagesSkipped == 0
+PASS first.InvalidEntriesSkipped == 0
+PASS card table count == first.CardsLoaded
+PASS card list count == first.CardsLoaded
+PASS card workshop bucket count == first.CardsLoaded
+PASS book table count == 2
+PASS book list count == 2
+PASS book workshop bucket count == 2
+[SECOND] packageId=RuntimeCheckPkg cardFiles=2 cards=0 equipFiles=2 equipPages=0 dupCards=20 dupEquip=2 invalid=0 failedFiles=0 errors=0
+PASS second.FailedFiles == 0
+PASS second.CardsLoaded == 0
+PASS second.EquipPagesLoaded == 0
+PASS second duplicate cards >= first.CardsLoaded
+PASS second duplicate equip pages >= 2
+STATE cards=10 books=2 cardBuckets=1 bookBuckets=1
+  card bucket RuntimeCheckPkg => 10
+  book bucket RuntimeCheckPkg => 2
+  book id=LorId(RuntimeCheckPkg:1) workshop=RuntimeCheckPkg skin=Lor passives=4
+  book id=LorId(RuntimeCheckPkg:99) workshop=RuntimeCheckPkg skin=Lor passives=4
+RUNTIME_CHECK_PASS
