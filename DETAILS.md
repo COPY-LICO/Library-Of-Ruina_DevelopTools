@@ -468,6 +468,8 @@ public interface IInsistRound
 
 `void EnableRegisterOperation()` 开始注册操作，应该在**所有注册项填写完成**后调用，仅能调用一次  
 
+`void ReadyToRegister()` 准备开始下一次注册  
+
 `void SetModelValue(BattleUnitModel model, object value, OperationValue op)` **不完整的方法!谨慎使用** 修改局内model的数值为value，执行操作类型为op，在战斗内调用  
 **注意value类型为object，请不要传入非法的值!**  
 

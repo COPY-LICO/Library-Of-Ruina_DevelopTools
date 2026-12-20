@@ -10,6 +10,8 @@
 
 ** 3 - GamesLoader中的原版标识符字段由错误的 orginal 改为 original**
 
+** 4 - CharacterModelUnity 添加了 ReadyToRegister 方法，现在你可以多次注册了，但是第二次注册起每次都需要调用该方法来进行重置，下一次注册才可以生效
+
 # DevelopTools 更新日志 v0.1.1
 
 ***本次更新不涉及接口替换和重写，仅仅在内部函数中进行了修复，v0.1版本的DevelopTools可以直接替换进行升级，无需更改项目代码***  
