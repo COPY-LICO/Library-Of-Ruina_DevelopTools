@@ -31,7 +31,7 @@ namespace DevelopTools
             
             _operateList.Clear();
             GamesLoader.Log("Info: Register Successfully");
-        }
+        }   
 
         /*public static BookEquipEffect AdvancedRegisterTool(LorId lorid)
         {
@@ -95,6 +95,14 @@ namespace DevelopTools
             var op = new Operator.BattleCardOperator();
             if (operation != null)
                 operation._cardoperator.Add(op);
+            return op;
+        }
+
+        public static Operator.BattleDiceOperator CreateBattleDiceOperator(Operator operation = null)
+        {
+            var op = new Operator.BattleDiceOperator();
+            if (operation != null)
+                operation._battlediceoperator.Add(op);
             return op;
         }
 
@@ -415,6 +423,11 @@ namespace DevelopTools
             }
         }
 
+        private static void RegisterBattleDice(Operator operation)
+        {
+
+        }
+
         public class Operator
         {
 
@@ -422,6 +435,8 @@ namespace DevelopTools
             public List<CoreCardOperator> _corecardOperator = new List<CoreCardOperator>();
             // CardList
             public List<BattleCardOperator> _cardoperator = new List<BattleCardOperator>();
+            // DiceList
+            public List<BattleDiceOperator> _battlediceoperator = new List<BattleDiceOperator>();
             // Operator Sign
             public List<OperationRegister> _rigisterOperation = new List<OperationRegister>();
 
@@ -488,18 +503,11 @@ namespace DevelopTools
 
                 // vis
                 public bool _clearOriginKeywords = false;
-
-                // Operator - Unenabled
-                // public List<DiceOperator> _AddDiceBehaviour = new List<DiceOperator>();
-                // public List<DiceOperator> _DeleteDiceBehaviour = new List<DiceOperator>();
-
-                // Operator
-                // public List<DiceBehaviour> _dicelist = null;
             }
 
             // 骰子注入 - Unenabled
-            /*
-            public class DiceOperator
+            
+            public class BattleDiceOperator
             {
                 // Attribute
                 public int _min;
@@ -511,7 +519,7 @@ namespace DevelopTools
                 public BehaviourType _type = (BehaviourType)(-1);
                 public BehaviourDetail _detail = (BehaviourDetail)(-1);
 
-            }*/
+            }
         }
         // =========== enum ============
 

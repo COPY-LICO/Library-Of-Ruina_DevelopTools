@@ -251,7 +251,7 @@ buf - 一个buf的匹配标签类，model - 激活的角色目标
 
 ### 接口
 
-接口是BuffManagerUnity规定的一种格式规范，只要实现了该格式规范，那么该功能就会被自动执行  
+接口是BuffManagerUnity规定的一种格式规范，只要实现了该格式规范，那么该功能就会被自动执行 
 
 **书页最大上限接口**
 `public interface IMaxStack

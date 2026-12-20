@@ -1,0 +1,8 @@
+System.IO.IOException: 句柄无效。
+   at System.ConsolePal.SetConsoleOutputEncoding(Encoding enc)
+   at System.Console.set_OutputEncoding(Encoding value)
+   at dnSpy_Console.Program.Main(String[] args) in D:\a\dnSpy\dnSpy\dnSpy\dnSpy.Console\Program.cs:line 56
+Unhandled exception. System.IO.IOException: 句柄无效。
+   at System.ConsolePal.SetConsoleOutputEncoding(Encoding enc)
+   at System.Console.set_OutputEncoding(Encoding value)
+   at dnSpy_Console.Program.Main(String[] args) in D:\a\dnSpy\dnSpy\dnSpy\dnSpy.Console\Program.cs:line 65

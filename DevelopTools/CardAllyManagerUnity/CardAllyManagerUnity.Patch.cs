@@ -11,10 +11,11 @@ namespace DevelopTools
 {
     public static partial class CardAllyManagerUnity
     {
-        [HarmonyPatch(typeof(BookModel), "SetXmlInfo")]
+
 
         public static class EnableOnlyPage_Patch
         {
+            [HarmonyPatch(typeof(BookModel), "SetXmlInfo")]
             [HarmonyPostfix]
             public static void Postfix(BookModel __instance, BookXmlInfo ____classInfo, ref List<DiceCardXmlInfo> ____onlyCards)
             {
