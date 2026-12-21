@@ -60,16 +60,19 @@ namespace DevelopTools
             isLoaderInitial = true;
         }
 
+
         public static void LoadBattleCard(DirectoryInfo dir)
         {
             if (!dir.Exists)
             {
                 GamesLoader.Log("Error: LoadBattleCard path not found: " + dir.FullName);
-                return;
+                throw new Exception("Error: LoadBattleCard path not found: " + dir.FullName);
             }
 
             if (!GamesLoader.IsHarmonyExist())
-                return;
+            {
+                throw new Exception("FilesLoader Error: When use DevelopTools to load BattleCard, You should register a harmony");
+            }
 
             string packageId = GamesLoader._packageid;
             ItemXmlDataList data = ItemXmlDataList.instance;
@@ -80,9 +83,9 @@ namespace DevelopTools
             int loaded = 0;
             int duplicates = 0; // 加载错误数
 
-            foreach (FileInfo file in dir.GetFiles("*.xml", SearchOption.AllDirectories))
+            try
             {
-                try
+                foreach (FileInfo file in dir.GetFiles("*.xml", SearchOption.AllDirectories))
                 {
                     DiceCardXmlRoot root;
                     using (StreamReader reader = new StreamReader(file.FullName))
@@ -113,10 +116,10 @@ namespace DevelopTools
                         loaded++;
                     }
                 }
-                catch (Exception ex)
-                {
-                    GamesLoader.Log("Error: LoadBattleCard failed to load " + file.FullName + ": " + ex.Message);
-                }
+            }
+            catch (Exception ex)
+            {
+                throw new Exception("Mod: " + GamesLoader._packageid + ", " + "Load BattleCard Error \ndetail: " + ex.Message);
             }
 
             GamesLoader.Log("Info: LoadBattleCard loaded " + loaded + " cards, skipped " + duplicates + " duplicates: " + dir.FullName);
@@ -127,11 +130,13 @@ namespace DevelopTools
             if (!dir.Exists)
             {
                 GamesLoader.Log("Error: LoadEquipPage path not found: " + dir.FullName);
-                return;
+                throw new Exception("Error: LoadEquipPage path not found: " + dir.FullName);
             }
 
             if (!GamesLoader.IsHarmonyExist())
-                return;
+            {
+                throw new Exception("FilesLoader Error: When use DevelopTools to load EquipPage, You should register a harmony");
+            }
 
             string packageId = GamesLoader._packageid;
 
@@ -143,9 +148,9 @@ namespace DevelopTools
             int loaded = 0;
             int duplicates = 0;
 
-            foreach (FileInfo file in dir.GetFiles("*.xml", SearchOption.AllDirectories))
+            try
             {
-                try
+                foreach (FileInfo file in dir.GetFiles("*.xml", SearchOption.AllDirectories))
                 {
                     BookXmlRoot root;
                     using (StreamReader reader = new StreamReader(file.FullName))
@@ -189,13 +194,61 @@ namespace DevelopTools
                         loaded++;
                     }
                 }
-                catch (Exception ex)
-                {
-                    GamesLoader.Log("Error: LoadEquipPage failed to load " + file.FullName + ": " + ex.Message);
-                }
+            }
+            catch(Exception ex)
+            {
+                throw new Exception("Mod: " + GamesLoader._packageid + ", " + "Load EquipPage Error \ndetail: " + ex.Message);
             }
 
             GamesLoader.Log("Info: LoadEquipPage loaded " + loaded + " equip pages, skipped " + duplicates + " duplicates: " + dir.FullName);
+        }
+
+        public static void LoadPassiveAbility(DirectoryInfo dir)
+        {
+            if (!dir.Exists)
+            {
+                GamesLoader.Log("Error: PassiveAbility path not found: " + dir.FullName);
+                throw new Exception("Error: PassiveAbility path not found: " + dir.FullName);
+            }
+
+            if (!GamesLoader.IsHarmonyExist())
+            {
+                throw new Exception("FilesLoader Error: When use DevelopTools to load PassiveAbility, You should register a harmony");
+            }
+
+            string packageId = GamesLoader._packageid;
+            FileInfo[] files = dir.GetFiles();
+
+            int loaded = 0;
+
+            try
+            {
+                foreach (FileInfo fileInfo in files)
+                {
+                    List<PassiveXmlInfo> list = new List<PassiveXmlInfo>();
+                    string fullName = fileInfo.FullName;
+                    bool flag2 = File.Exists(fullName);
+                    if (flag2)
+                    {
+                        using (StreamReader streamReader = new StreamReader(fullName))
+                        {
+                            list = (new XmlSerializer(typeof(PassiveXmlRoot)).Deserialize(streamReader) as PassiveXmlRoot).list;
+                            foreach (PassiveXmlInfo passiveXmlInfo in list)
+                            {
+                                passiveXmlInfo.workshopID = GamesLoader._packageid;
+                            }
+                        }
+                    }
+                    Singleton<PassiveXmlList>.Instance.AddPassivesByMod(list);
+                    loaded++;
+                }
+            }
+            catch(Exception ex)
+            {
+                throw new Exception("Mod: " + GamesLoader._packageid + ", " + "Load PassiveAbility Error \ndetail: " + ex.Message);
+            }
+
+            GamesLoader.Log("Info: LoadPassive loaded " + loaded + " passiveAbility");
         }
 
         public static bool IsLoaderInitial()
