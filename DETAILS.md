@@ -85,6 +85,8 @@ GamesLoader 主持了整个工具的生命管理和统一化操作，是进行�
 
 `void SetEquipPageXmlLoadPath(DirectoryInfo dir)` 传入一个路径，工具会自动将该文件内的xml作为**核心书页**解析后添加入游戏，全部xml，不用局限于一个文件和固定名称了! (支持子目录和任意名字) - 可以多次调用加载不同路径 - **需要Harmony**
 
+`void SetPassiveAbilityLoadPath(DirectoryInfo dir)` 传入一个路径，工具会自动将该文件内的xml作为**被动能力**解析后添加入游戏，全部xml，不用局限于一个文件和固定名称了! (支持子目录和任意名字) - 可以多次调用加载不同路径 - **需要Harmony**
+
 `void Log(string msg)` 打印一份日志  
 
 `void DeleteLog()` 删除已有日志，由于工具的局限性，**暂时**采用手动删除日志的方式，如果不调用该函数那么日志会在每次运行工具时**堆积**
@@ -95,7 +97,7 @@ GamesLoader 主持了整个工具的生命管理和统一化操作，是进行�
 
 `string _packageid`  dll绑定的mod的packageid，在注册Harmony时候传入的string会自动初始化为该值，若不进行注册可能需要手动填写  
 
-`readonly string original = ""`  原版标识符，原版内容的LorId均为("",id)，若觉得 "" 不够美观，可以替换为GamesLoader.orginal，带来更好的心情:)  
+`readonly string original = ""`  原版标识符，原版内容的LorId均为("",id)，若觉得 "" 不够美观，可以替换为GamesLoader.original，带来更好的心情:)  
 
 
 ## 使用样例
@@ -648,14 +650,14 @@ LinkCover也是最简单粗暴的修改方式，其不是通过指定一个属�
             // 创建一个CoreCardOperator绑定到op上
             var corecardop = CharacterModelUnity.CreateCoreCardOperator(op);
             // 修改目标 - 原版102号书页(漆黑静默之页) 
-            corecardop._goalLorId = new LorId(GamesLoader.orginal, 102);
+            corecardop._goalLorId = new LorId(GamesLoader.original, 102);
             // 添加修改属性
             corecardop._maxhp = 143;
             corecardop._startPlayLight = 5;
             corecardop._maxPlayLight = 5;
             corecardop._passivePointLimit = 30;
-            corecardop._AddPassive.Add(new LorId(GamesLoader.orginal, 200004));
-            corecardop._AddPassive.Add(new LorId(GamesLoader.orginal, 200005));
+            corecardop._AddPassive.Add(new LorId(GamesLoader.original, 200004));
+            corecardop._AddPassive.Add(new LorId(GamesLoader.original, 200005));
 
 
             // Operator 2 - LinkCoverCoreBook
@@ -663,9 +665,9 @@ LinkCover也是最简单粗暴的修改方式，其不是通过指定一个属�
             // 创建一个CoreCardOperator绑定到op上
             var corecardop2 = CharacterModelUnity.CreateCoreCardOperator(op);
             // 修改目标 - 原版的8号书页(Binah之页)
-            corecardop2._goalLorId = new LorId(GamesLoader.orginal, 8);
+            corecardop2._goalLorId = new LorId(GamesLoader.original, 8);
             // 使用LinkCover，用102号核心书页覆盖8号核心书页
-            corecardop2._rigisterId = new LorId(GamesLoader.orginal, 102);
+            corecardop2._rigisterId = new LorId(GamesLoader.original, 102);
 
 
             // Operator 3 - RegisterCard
@@ -673,7 +675,7 @@ LinkCover也是最简单粗暴的修改方式，其不是通过指定一个属�
             // 创建一个BattleCardOperator绑定到op上
             var cardop = CharacterModelUnity.CreateBattleCardOperator(op);
             // 修改目标 - 原版的702008号书页(逻辑工作室)
-            cardop._goalLorId = new LorId(GamesLoader.orginal, 702008);
+            cardop._goalLorId = new LorId(GamesLoader.original, 702008);
             // 添加修改属性
             cardop._rarity = Rarity.Unique;
             cardop._cost = 4;
@@ -685,18 +687,18 @@ LinkCover也是最简单粗暴的修改方式，其不是通过指定一个属�
             // 创建一个BattleCardOperator绑定到op上
             var cardop2 = CharacterModelUnity.CreateBattleCardOperator(op);
             // 修改目标 - 原版的702002号书页(轮盘重工)
-            cardop2._goalLorId = new LorId(GamesLoader.orginal, 702002);
+            cardop2._goalLorId = new LorId(GamesLoader.original, 702002);
             // 使用LinkCover，用原版的706201号书页(锁)来覆盖702002号书页
-            cardop2._rigisterId = new LorId(GamesLoader.orginal, 702008);
+            cardop2._rigisterId = new LorId(GamesLoader.original, 702008);
 
             // Operator 5 - LinkCoverDiceList
 
             // 创建一个BattleCardOperator绑定到op上
             var cardop3 = CharacterModelUnity.CreateBattleCardOperator(op);
             // 修改目标 - 原版的706203书页(震击)
-            cardop3._goalLorId = new LorId(GamesLoader.orginal, 706203);
+            cardop3._goalLorId = new LorId(GamesLoader.original, 706203);
             // 使用LinkCoverDiceList，只用原版的705012号书页(落幕终曲)的骰子来覆盖706203书页的骰子
-            cardop3._rigisterId = new LorId(GamesLoader.orginal, 705012);
+            cardop3._rigisterId = new LorId(GamesLoader.original, 705012);
 
 
             // 添加5个操作符 ...
@@ -717,7 +719,7 @@ LinkCover也是最简单粗暴的修改方式，其不是通过指定一个属�
 
 **并非是LinkCoverDiceList有错误，而是LinkCoverXmlCard会替换整张书页，包括骰子列表和其它属性，因此我们需要重新定义一个op2，然后op2放入LinkCoverDiceList而不是LinkCoverXmlCard，之后把我们的Operator 5的挂载对象换做op2，这也就可以正常运作了!**  
 
-你也可以把**GamesLoader.orginal**换做自己mod或者其它mod的**packageid**，这也就可以把目标书页替换到自制mod的书页，反之同理  
+你也可以把**GamesLoader.original**换做自己mod或者其它mod的**packageid**，这也就可以把目标书页替换到自制mod的书页，反之同理  
 
 ### 不太推荐但确实省事的方法
 

@@ -12,7 +12,7 @@ DevelopTools ，全名 Library_Of_Ruina-DevelopTools 是一款开发用于辅助
 
 该程序的初衷是希望能够为各位开发者带来更加**舒适**和**规范**的开发体验，所以对许多功能进行了**集成封装**，使用了更加规范的调用方式(*当然也带来了新的bug*)  
 
-***目前该项目仍在开发中，DevelopTools也仅为Debug版本，后续程序集内的代码可能会有较大修改，请谨慎使用***  
+***目前该项目仍在持续开发中***  
 
 如果你需要，可以查询 [使用文档](DETAILS.md)
 
@@ -28,7 +28,7 @@ DevelopTools ，全名 Library_Of_Ruina-DevelopTools 是一款开发用于辅助
         {
             var op = CharacterModelUnity.RegisterOperation(); // 注册op操作组
             var corecardop = CharacterModelUnity.CreateCoreCardOperator(op); // 创建corecardop核心书页修改器 - 如要修改核心书页
-            corecardop._goalLorId = new LorId(GamesLoader.orginal, 102); // 修改目标
+            corecardop._goalLorId = new LorId(GamesLoader.original, 102); // 修改目标
             corecardop._maxhp = 325; // 修改项 - Hp
             corecardop._AddPassive.Add(new LorId("DawnOffice", 4)); // 修改项 - Passive
 
@@ -55,6 +55,7 @@ DevelopTools ，全名 Library_Of_Ruina-DevelopTools 是一款开发用于辅助
 ## 功能介绍
 | 我想... | 用这个 |
 |---------|--------|
+| 导入游戏资源和调试 | `GamesLoader` |
 | 加/删/改 Buff | `BuffManagerUnity` |
 | 给卡牌加 Buff | `BuffManagerUnity` |
 | 加/删/查卡牌 | `CardAllyManagerUnity` |
@@ -119,16 +120,17 @@ CharacterModelUnity的注册功能必须写在OnInitializeMod中，否则无法�
         {
             GamesLoader.RegisterHarmony("Study"); // 注册Harmony，如要使用高级功能 - 必须
             GamesLoader.SetImageLoadPath(GamesLoader.GetDllPath() + "/ArtWork"); // 指定图片文件夹 - 如要加载图片 - 必须
+            GamesLoader.SetPassiveAbilityLoadPath(new DirectoryInfo(GamesLoader.GetDllPath() + "/Passive")); // 将dll路径下的Passive文件夹下的所有xml作为被动能力加载
 
             var op = CharacterModelUnity.RegisterOperation(); // 注册op操作组 - 必须
             var corecardop = CharacterModelUnity.CreateCoreCardOperator(op); // 创建corecardop核心书页修改器 - 如要修改核心书页 - 必须
-            corecardop._goalLorId = new LorId(GamesLoader.orginal, 102); // 修改目标 - 必须
+            corecardop._goalLorId = new LorId(GamesLoader.original, 102); // 修改目标 - 必须
             corecardop._maxhp = 143; // 修改项 - 可选
             corecardop._AddPassive.Add(new LorId("Study", 2));
 
 
             var cardop = CharacterModelUnity.CreateBattleCardOperator(op); // 创建cardop战斗书页修改器 - 如要修改战斗书页 - 必须
-            cardop._goalLorId = new LorId(GamesLoader.orginal, 702008); // 修改目标 - 必须
+            cardop._goalLorId = new LorId(GamesLoader.original, 702008); // 修改目标 - 必须
             cardop._rarity = Rarity.Unique;// 修改项 - 可选
             cardop._cost = 4;
             cardop._script = "AddBreakBurnCardForOur";
