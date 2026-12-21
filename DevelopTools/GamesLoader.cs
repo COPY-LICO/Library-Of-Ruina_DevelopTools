@@ -51,6 +51,15 @@ namespace DevelopTools
             FilesLoader.LoadEquipPage(dir);
         }
 
+        // 指定被动 XML 加载文件夹
+        public static void SetPassiveAbilityLoadPath(DirectoryInfo dir)
+        {
+            if (!FilesLoader.IsLoaderInitial())
+                FilesLoader.InitialAssetsLoader();
+            GamesLoader.Log($"Info: SetPassiveAbilityXmlLoadPath is {dir}");
+            FilesLoader.LoadPassiveAbility(dir);
+        }
+
         // 指定图片文件加载文件夹
         public static void SetImageLoadDict(Dictionary<string, Sprite> artworks)
         {
@@ -63,7 +72,7 @@ namespace DevelopTools
             if (harmony != null)
             {
                 GamesLoader.Log("Fatal: Harmony is exist,please check out,the dll can't be used by multiple files");
-                return;
+                throw new Exception("Fatal: Harmony is exist,please check out,the dll can't be used by multiple files");
             }
             _packageid = packageid;
             harmony = new Harmony(packageid);
